@@ -1,0 +1,29 @@
+# Student Data Management System
+
+student_name = input("Enter Student Name: ")
+roll_number = input("Enter Roll Number: ")
+
+# List of subjects (may contain duplicates)
+subjects = input("Enter subjects separated by space: ").split()
+
+# Remove duplicate subjects using set
+unique_subjects = list(set(subjects))
+
+# Dictionary to store subject and marks
+subject_marks = {}
+
+for subject in unique_subjects:
+    marks = int(input(f"Enter marks for {subject}: "))
+    subject_marks[subject] = marks
+
+# Display Student Details
+print("\n----- Student Details -----")
+print("Student Name :", student_name)
+print("Roll Number  :", roll_number)
+
+print("\nSubjects (Duplicates Removed):")
+print(unique_subjects)
+
+print("\nSubject-wise Marks:")
+for subject, marks in subject_marks.items():
+    print(subject, ":", marks)
